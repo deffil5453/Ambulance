@@ -1,0 +1,121 @@
+﻿<UserControl x:Class="Ambulance.View.UserControls.AdminReferenceView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Ambulance.View.UserControls"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <TabControl Margin="10">
+        <!-- Учреждения -->
+        <TabItem Header="🏥 Медицинские учреждения">
+            <Grid Margin="15">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <WrapPanel Grid.Row="0" Margin="0,0,0,10">
+                    <TextBlock Text="Название:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <TextBox Text="{Binding NewFacilityName}" Width="220" Margin="0,0,10,0"/>
+                    <TextBlock Text="Тип:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <ComboBox Text="{Binding NewFacilityType}" Width="150" Margin="0,0,10,0" IsEditable="True">
+                        <ComboBoxItem Content="Поликлиника"/>
+                        <ComboBoxItem Content="Стационар"/>
+                        <ComboBoxItem Content="ФАП"/>
+                        <ComboBoxItem Content="Амбулатория"/>
+                    </ComboBox>
+                    <Button Content="➕ Добавить" Command="{Binding AddFacilityCommand}" Style="{StaticResource BtnSuccess}"/>
+                </WrapPanel>
+
+                <DataGrid Grid.Row="1" ItemsSource="{Binding Facilities}" SelectedItem="{Binding SelectedFacility}" 
+                          Style="{StaticResource ModernGrid}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Название" Binding="{Binding FullName}" Width="2*"/>
+                        <DataGridTextColumn Header="Тип" Binding="{Binding FacilityType}" Width="1*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+                    <Button Content="🗑 Удалить" Command="{Binding DeleteFacilityCommand}" Style="{StaticResource BtnDanger}"/>
+                </StackPanel>
+            </Grid>
+        </TabItem>
+
+        <!-- Врачи -->
+        <TabItem Header="👨‍⚕️ Врачи">
+            <Grid Margin="15">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <WrapPanel Grid.Row="0" Margin="0,0,0,10">
+                    <TextBlock Text="Фамилия:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <TextBox Text="{Binding NewDoctorLastName}" Width="120" Margin="0,0,5,0"/>
+                    <TextBlock Text="Имя:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <TextBox Text="{Binding NewDoctorFirstName}" Width="120" Margin="0,0,5,0"/>
+                    <TextBlock Text="Отчество:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <TextBox Text="{Binding NewDoctorMiddleName}" Width="130" Margin="0,0,5,0"/>
+                    <TextBlock Text="Специальность:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <TextBox Text="{Binding NewDoctorSpecialty}" Width="130" Margin="0,0,5,0"/>
+                    <TextBlock Text="Учреждение:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <ComboBox ItemsSource="{Binding Facilities}" DisplayMemberPath="FullName" 
+                              SelectedItem="{Binding SelectedDoctorFacility}" Width="180" Margin="0,0,5,0"/>
+                    <Button Content="➕ Добавить" Command="{Binding AddDoctorCommand}" Style="{StaticResource BtnSuccess}"/>
+                </WrapPanel>
+
+                <DataGrid Grid.Row="1" ItemsSource="{Binding Doctors}" SelectedItem="{Binding SelectedDoctor}" 
+                          Style="{StaticResource ModernGrid}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Фамилия" Binding="{Binding LastName}" Width="1.2*"/>
+                        <DataGridTextColumn Header="Имя" Binding="{Binding FirstName}" Width="1*"/>
+                        <DataGridTextColumn Header="Отчество" Binding="{Binding MiddleName}" Width="1.2*"/>
+                        <DataGridTextColumn Header="Специальность" Binding="{Binding Specialty}" Width="1.5*"/>
+                        <DataGridTextColumn Header="Учреждение" Binding="{Binding MedicalFacility.FullName}" Width="1.5*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+                    <Button Content="🗑 Удалить" Command="{Binding DeleteDoctorCommand}" Style="{StaticResource BtnDanger}"/>
+                </StackPanel>
+            </Grid>
+        </TabItem>
+
+        <!-- Диагнозы -->
+        <TabItem Header="🦠 Справочник МКБ-10">
+            <Grid Margin="15">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <WrapPanel Grid.Row="0" Margin="0,0,0,10">
+                    <TextBlock Text="Код МКБ-10:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <TextBox Text="{Binding NewDiseaseCode}" Width="100" Margin="0,0,10,0"/>
+                    <TextBlock Text="Название:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <TextBox Text="{Binding NewDiseaseName}" Width="250" Margin="0,0,10,0"/>
+                    <TextBlock Text="Класс болезни:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <TextBox Text="{Binding NewDiseaseCategory}" Width="180" Margin="0,0,10,0"/>
+                    <Button Content="➕ Добавить" Command="{Binding AddDiseaseCommand}" Style="{StaticResource BtnSuccess}"/>
+                </WrapPanel>
+
+                <DataGrid Grid.Row="1" ItemsSource="{Binding Diseases}" SelectedItem="{Binding SelectedDisease}" 
+                          Style="{StaticResource ModernGrid}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Код" Binding="{Binding InternationalClassificationCode}" Width="0.8*"/>
+                        <DataGridTextColumn Header="Название" Binding="{Binding OfficialName}" Width="2.5*"/>
+                        <DataGridTextColumn Header="Класс" Binding="{Binding DiseaseCategory}" Width="1.5*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+                    <Button Content="🗑 Удалить" Command="{Binding DeleteDiseaseCommand}" Style="{StaticResource BtnDanger}"/>
+                </StackPanel>
+            </Grid>
+        </TabItem>
+    </TabControl>
+</UserControl>
